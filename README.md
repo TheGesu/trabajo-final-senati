@@ -9,17 +9,14 @@ Sistema web de gestión de proyectos y clientes para el caso práctico **TecnoSo
 - **Proyectos.** Alta, consulta, edición y baja, con cliente asociado, presupuesto, fechas y estado. El listado permite buscar y filtrar.
 - **Panel y reportes.** Resumen de clientes, proyectos y presupuesto, historial de actividad y exportación PDF de los listados filtrados.
 
-El [código del gestor](gestor/) usa PHP orientado a objetos, PDO y el patrón MVC. Esta versión se reconstruyó a partir del informe académico. El entorno original usó XAMPP y MySQL; esta copia usa Apache, PHP y MariaDB compatible con MySQL en Docker para facilitar la instalación.
+El [código del gestor](gestor/) usa PHP orientado a objetos, PDO y el patrón MVC. Esta versión se reconstruyó a partir del informe académico. En el trabajo original, el sistema se configuró y probó con **XAMPP**, usando Apache, PHP y MySQL.
 
 ## Probar el trabajo final
 
-Abre Docker Desktop y ejecuta desde la raíz del repositorio:
+La [guía del gestor](gestor/README.md#ejecutar-con-xampp-en-windows) explica cómo importar la base y abrir la app en XAMPP por la ruta `/gestor_proyectos_tecno/`. Incluye la configuración de Apache y la dirección que se usó en el informe cuando Apache escuchaba en el puerto 8085.
 
-```sh
-docker compose up -d --build gestor
-```
+El repositorio también permite arrancar la reconstrucción con Docker como entorno alternativo de demostración.
 
-Entra a [http://localhost:8085](http://localhost:8085), crea una cuenta de demo, registra un cliente y luego un proyecto asociado. Desde el listado puedes aplicar filtros y exportar un PDF. Usa datos ficticios. Para detener los servicios conservando los datos, ejecuta `docker compose down`.
 
 ## Proyecto adicional
 

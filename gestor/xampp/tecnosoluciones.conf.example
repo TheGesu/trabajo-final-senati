@@ -1,0 +1,15 @@
+# Copia en C:/xampp/apache/conf/extra/httpd-tecnosoluciones.conf.
+# Deja el código de la app en C:/xampp/apps/gestor_proyectos_tecno.
+# Cambia la clave de ejemplo antes de iniciar Apache.
+Alias "/gestor_proyectos_tecno/" "C:/xampp/apps/gestor_proyectos_tecno/public/"
+
+<Directory "C:/xampp/apps/gestor_proyectos_tecno/public">
+    Options -Indexes
+    AllowOverride None
+    Require local
+    DirectoryIndex index.php
+    SetEnv DB_HOST "127.0.0.1"
+    SetEnv DB_NAME "bd_tecnosoluciones"
+    SetEnv DB_USER "gestor"
+    SetEnv DB_PASSWORD "CAMBIA_ESTA_CLAVE"
+</Directory>
