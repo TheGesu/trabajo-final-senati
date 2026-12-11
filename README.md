@@ -1,27 +1,26 @@
-# Portafolio web full stack
+# Trabajo final SENATI · TecnoSoluciones S.A.
 
-Dos proyectos educativos con interfaz web, lógica del servidor y persistencia de datos.
+Sistema web de gestión de proyectos y clientes para el caso práctico **TecnoSoluciones S.A.**, del módulo **Backend Developer Web** de SENATI. El caso propone pasar de registros dispersos a una aplicación web con una base de datos compartida.
 
-| Proyecto | Tecnologías | Qué puedes probar |
-| --- | --- | --- |
-| [TecnoSoluciones](gestor/) | PHP, PDO, MariaDB compatible con MySQL, Apache | Registro y acceso, clientes y proyectos, filtros, auditoría y reportes PDF |
-| [Inventario de almacén](inventario/) | Laravel, Blade, SQLite | Alta de productos, entradas y salidas, alerta de stock bajo e historial |
+## Solución del caso práctico
 
-## Ejecutar localmente
+- **Acceso al sistema.** Registro e inicio de sesión, contraseñas con hash, validación de formularios y pausa temporal después de tres intentos fallidos.
+- **Clientes.** Alta, consulta, edición y baja, con búsqueda y validación del RUC. La base impide eliminar clientes con proyectos asociados.
+- **Proyectos.** Alta, consulta, edición y baja, con cliente asociado, presupuesto, fechas y estado. El listado permite buscar y filtrar.
+- **Panel y reportes.** Resumen de clientes, proyectos y presupuesto, historial de actividad y exportación PDF de los listados filtrados.
 
-Se necesita Docker Desktop en modo de contenedores Linux, o Docker Engine con Compose. Desde la raíz del repositorio:
+El [código del gestor](gestor/) usa PHP orientado a objetos, PDO y el patrón MVC. Esta versión se reconstruyó a partir del informe académico. El entorno original usó XAMPP y MySQL; esta copia usa Apache, PHP y MariaDB compatible con MySQL en Docker para facilitar la instalación.
+
+## Probar el trabajo final
+
+Abre Docker Desktop y ejecuta desde la raíz del repositorio:
 
 ```sh
-docker compose up -d --build
+docker compose up -d --build gestor
 ```
 
-- TecnoSoluciones: http://localhost:8085. Crea una cuenta de demo desde «Crear una cuenta de demo», agrega un cliente y luego crea un proyecto asociado.
-- Inventario: http://localhost:8086. Crea un producto y registra una entrada de unidades.
+Entra a [http://localhost:8085](http://localhost:8085), crea una cuenta de demo, registra un cliente y luego un proyecto asociado. Desde el listado puedes aplicar filtros y exportar un PDF. Usa datos ficticios. Para detener los servicios conservando los datos, ejecuta `docker compose down`.
 
-Los servicios están vinculados a localhost. Usa datos ficticios. Las bases se guardan en volúmenes de Docker. Para detener las apps y conservar los datos, corre `docker compose down`.
+## Proyecto adicional
 
-## Origen
-
-TecnoSoluciones es una reconstrucción basada en el trabajo académico del curso Backend Developer Web de SENATI. El informe documenta el flujo original con XAMPP y MySQL. La versión de este repositorio usa Docker para reproducir el entorno y conserva el patrón MVC, la conexión PDO y el flujo principal. No incluye el informe, capturas con datos personales ni la base original.
-
-Inventario de almacén es un proyecto adicional de práctica, desarrollado con Laravel. La actualización del stock y el registro del movimiento se hacen en una transacción. Una salida no puede llevar el stock por debajo de cero.
+[Inventario de almacén](inventario/) es una práctica independiente con Laravel, Blade y SQLite. Permite registrar productos, entradas y salidas, revisar el historial y filtrar productos con stock bajo. Se puede probar con `docker compose up -d --build inventario` en [http://localhost:8086](http://localhost:8086).
