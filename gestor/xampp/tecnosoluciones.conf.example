@@ -9,6 +9,7 @@ Alias "/gestor_proyectos_tecno/" "C:/xampp/apps/gestor_proyectos_tecno/public/"
     Require local
     DirectoryIndex index.php
     SetEnv DB_HOST "127.0.0.1"
+    SetEnv DB_PORT "3306"
     SetEnv DB_NAME "bd_tecnosoluciones"
     SetEnv DB_USER "gestor"
     SetEnv DB_PASSWORD "CAMBIA_ESTA_CLAVE"

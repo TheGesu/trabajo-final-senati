@@ -6,7 +6,7 @@ Reconstrucción del trabajo final de SENATI del módulo Backend Developer Web. E
 
 1. Instala [XAMPP con PHP 8.2](https://www.apachefriends.org/download.html). Inicia **Apache** y **MySQL** desde su panel. XAMPP incluye MariaDB, compatible con el esquema MySQL de este trabajo.
 2. En phpMyAdmin crea una base llamada `bd_tecnosoluciones`, con codificación `utf8mb4`. Selecciona esa base e importa [sql/schema.sql](sql/schema.sql). Crea un usuario local `gestor` con contraseña propia y permisos de lectura, inserción, actualización y eliminación sobre esa base.
-3. Copia esta carpeta `gestor` a `C:\xampp\apps\gestor_proyectos_tecno`. Copia [xampp/tecnosoluciones.conf.example](xampp/tecnosoluciones.conf.example) a `C:\xampp\apache\conf\extra\httpd-tecnosoluciones.conf` y cambia el valor de `DB_PASSWORD`. Si instalaste XAMPP en otra ruta, ajusta las rutas del ejemplo.
+3. Copia esta carpeta `gestor` a `C:\xampp\apps\gestor_proyectos_tecno`. Copia [xampp/tecnosoluciones.conf.example](xampp/tecnosoluciones.conf.example) a `C:\xampp\apache\conf\extra\httpd-tecnosoluciones.conf` y cambia el valor de `DB_PASSWORD`. Si MySQL usa otro puerto, actualiza también `DB_PORT`. Si instalaste XAMPP en otra ruta, ajusta las rutas del ejemplo.
 4. Abre `C:\xampp\apache\conf\httpd.conf` y agrega al final:
 
    ```apache
